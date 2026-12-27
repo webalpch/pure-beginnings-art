@@ -57,7 +57,7 @@ const HeroSection = () => {
 
           {/* Trust Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
-            <div className="flex items-center gap-1.5 bg-white/12 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5">
+            <div className="flex items-center gap-1.5 bg-white/[0.12] backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-3 h-3 text-amber-400 fill-amber-400" />
@@ -65,11 +65,11 @@ const HeroSection = () => {
               </div>
               <span className="text-white/90 text-xs font-medium">5.0 · 71 avis TripAdvisor</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/12 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5">
+            <div className="flex items-center gap-1.5 bg-white/[0.12] backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5">
               <Award className="w-3 h-3 text-amber-400" />
               <span className="text-white/90 text-xs font-medium">Certifié Ministère du Tourisme</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/12 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5">
+            <div className="flex items-center gap-1.5 bg-white/[0.12] backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5">
               <Shield className="w-3 h-3 text-emerald-400" />
               <span className="text-white/90 text-xs font-medium">15 ans d'expérience</span>
             </div>
@@ -130,6 +130,7 @@ const HeroSection = () => {
           <button
             key={index}
             onClick={() => setCurrentImageIndex(index)}
+            aria-label={`Afficher la photo ${index + 1}`}
             className={`h-0.5 rounded-full transition-all duration-300 ${
               index === currentImageIndex ? "w-8 bg-white" : "w-2 bg-white/40"
             }`}

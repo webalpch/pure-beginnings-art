@@ -1,25 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Dialog, DialogContent } from "./ui/dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "./ui/button";
 
 const PhotoGallery = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
-
-  // Preload first 6 images for immediate display
-  useEffect(() => {
-    const preloadImages = (imageData: Array<{src: string, alt: string}>, count: number = 6) => {
-      imageData.slice(0, count).forEach(image => {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'image';
-        link.href = image.src;
-        document.head.appendChild(link);
-      });
-    };
-
-    preloadImages(images);
-  }, []);
 
   const images = [
     {
@@ -153,7 +138,7 @@ const PhotoGallery = () => {
                 <img
                   src={image.src}
                   alt={image.alt}
-                  loading={index < 6 ? "eager" : "lazy"}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

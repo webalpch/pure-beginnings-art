@@ -5,14 +5,6 @@ const Footer = () => {
   const openWhatsApp = () => {
     window.open("https://wa.me/+85512929279?text=Bonjour, je souhaite obtenir des informations sur vos tours au Cambodge", "_blank");
   };
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-  };
   return <footer className="bg-slate-900 text-white">
       {/* Main Footer Content */}
       <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
@@ -53,24 +45,24 @@ const Footer = () => {
             <h4 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-orange-400">Navigation</h4>
             <ul className="space-y-2 sm:space-y-3">
               <li>
-                <button onClick={() => scrollToSection('hero')} className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
+                <Link to="/" className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
                   Accueil
-                </button>
+                </Link>
               </li>
               <li>
-                <button onClick={() => scrollToSection('tours')} className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
+                <Link to="/#tours" className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
                   Nos Tours
-                </button>
+                </Link>
               </li>
               <li>
-                <button onClick={() => scrollToSection('guides')} className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
+                <Link to="/#guides" className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
                   Nos Guides
-                </button>
+                </Link>
               </li>
               <li>
-                <button onClick={() => scrollToSection('contact')} className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
+                <Link to="/#contact" className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors text-left">
                   Contact
-                </button>
+                </Link>
               </li>
               <li>
                 <Link to="/avis" className="text-sm sm:text-base text-gray-300 hover:text-orange-400 transition-colors">

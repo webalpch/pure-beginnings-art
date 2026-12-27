@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Clock, Users, MessageCircle, ArrowRight } from "lucide-react";
@@ -800,7 +800,6 @@ const popularTourIds = new Set(["option-a-1-jour", "option-b-2-jours", "option-k
 
 const ToursSection = () => {
   const [activeFilter, setActiveFilter] = useState<FilterKey>("tous");
-  const navigate = useNavigate();
 
   const filtered = activeFilter === "tous"
     ? tours
@@ -857,11 +856,11 @@ const ToursSection = () => {
           {filtered.map((tour) => {
             const isPopular = popularTourIds.has(tour.id);
             return (
-              <div
+              <Link
                 key={tour.id}
-                onClick={() => navigate(`/tours/${tour.id}`)}
+                to={`/tours/${tour.id}`}
                 className={cn(
-                  "group cursor-pointer bg-white rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant",
+                  "group block bg-white rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant",
                   isPopular ? "border-cambodia-red/30 shadow-sm" : "border-border shadow-sm hover:border-cambodia-red/20"
                 )}
               >
@@ -912,7 +911,7 @@ const ToursSection = () => {
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

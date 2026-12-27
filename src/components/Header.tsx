@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Menu, X, MessageCircle, ChevronDown, Star, BookOpen, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/saveurs-cambodge-logo.png";
+import logo from "@/assets/saveurs-cambodge-logo-header.webp";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,14 +29,9 @@ const Header = () => {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const handleNavigation = (sectionId: string) => {
+  const closeMenus = () => {
     setIsMenuOpen(false);
     setIsExplorerOpen(false);
-    if (location.pathname !== "/") {
-      window.location.href = `/#${sectionId}`;
-    } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
   const openWhatsApp = () => {
@@ -60,12 +55,12 @@ const Header = () => {
   ];
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/97 backdrop-blur-md shadow-sm border-b border-border/60" : "bg-white/90 backdrop-blur-sm border-b border-transparent"}`}>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-border/60" : "bg-white/90 backdrop-blur-sm border-b border-transparent"}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between h-16 sm:h-20">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center flex-shrink-0">
+          <Link to="/" onClick={closeMenus} className="flex items-center flex-shrink-0">
             <img
               src={logo}
               alt="Routes du Cambodge"
@@ -75,18 +70,18 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-            <button onClick={() => handleNavigation("hero")} className={cn(navLinkClass(), "px-3 py-2")}>
+            <Link to="/" onClick={closeMenus} className={cn(navLinkClass(), "px-3 py-2")}>
               Accueil
-            </button>
-            <button onClick={() => handleNavigation("tours")} className={cn(navLinkClass(), "px-3 py-2")}>
+            </Link>
+            <Link to="/#tours" onClick={closeMenus} className={cn(navLinkClass(), "px-3 py-2")}>
               Tours
-            </button>
-            <button onClick={() => handleNavigation("guides")} className={cn(navLinkClass(), "px-3 py-2")}>
+            </Link>
+            <Link to="/#guides" onClick={closeMenus} className={cn(navLinkClass(), "px-3 py-2")}>
               Guides
-            </button>
-            <button onClick={() => handleNavigation("contact")} className={cn(navLinkClass(), "px-3 py-2")}>
+            </Link>
+            <Link to="/#contact" onClick={closeMenus} className={cn(navLinkClass(), "px-3 py-2")}>
               Contact
-            </button>
+            </Link>
 
             {/* Dropdown Explorer */}
             <div className="relative" ref={explorerRef}>
@@ -148,7 +143,7 @@ const Header = () => {
 
           {/* Mobile: WhatsApp compact + burger */}
           <div className="lg:hidden flex items-center gap-2">
-            <Button variant="whatsapp" size="sm" onClick={openWhatsApp} className="h-9 w-9 p-0 rounded-full">
+            <Button variant="whatsapp" size="sm" onClick={openWhatsApp} className="h-9 w-9 p-0 rounded-full" aria-label="Réserver via WhatsApp">
               <MessageCircle size={18} />
             </Button>
             <button
@@ -168,18 +163,19 @@ const Header = () => {
         )}>
           <div className="flex flex-col py-4 border-t border-border gap-1">
             {[
-              { label: "Accueil", action: () => handleNavigation("hero") },
-              { label: "Tours", action: () => handleNavigation("tours") },
-              { label: "Guides", action: () => handleNavigation("guides") },
-              { label: "Contact", action: () => handleNavigation("contact") },
+              { label: "Accueil", to: "/" },
+              { label: "Tours", to: "/#tours" },
+              { label: "Guides", to: "/#guides" },
+              { label: "Contact", to: "/#contact" },
             ].map((item) => (
-              <button
+              <Link
                 key={item.label}
-                onClick={item.action}
+                to={item.to}
+                onClick={closeMenus}
                 className="text-left text-foreground hover:text-cambodia-red hover:bg-secondary/50 transition-colors font-medium py-3 px-3 rounded-lg"
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
 
             <div className="border-t border-border mt-2 pt-2">

@@ -12,6 +12,7 @@ import BlogArticle from "./pages/BlogArticle";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
 import NotFound from "./pages/NotFound";
 import StickyWhatsApp from "./components/StickyWhatsApp";
+import ScrollManager from "./components/ScrollManager";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +22,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollManager />
         <StickyWhatsApp />
         <Routes>
           <Route path="/" element={<Index />} />

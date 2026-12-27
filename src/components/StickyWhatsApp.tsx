@@ -17,6 +17,12 @@ const StickyWhatsApp = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [dismissed]);
 
+  // Masque le bouton WhatsApp flottant tant que la barre est affichée (sinon il recouvre la croix)
+  useEffect(() => {
+    document.body.classList.toggle("whatsapp-bar-open", visible && !dismissed);
+    return () => document.body.classList.remove("whatsapp-bar-open");
+  }, [visible, dismissed]);
+
   if (dismissed) return null;
 
   return (
@@ -26,9 +32,9 @@ const StickyWhatsApp = () => {
       }`}
     >
       <div className="bg-espresso border-t border-white/10 px-4 py-3 sm:py-4">
-        <div className="container mx-auto max-w-4xl flex items-center justify-between gap-4">
+        <div className="container mx-auto px-0 max-w-4xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-cambodia-red/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-cambodia-red/20 hidden sm:flex items-center justify-center flex-shrink-0">
               <MessageCircle className="w-4 h-4 text-amber-300" />
             </div>
             <div className="min-w-0">

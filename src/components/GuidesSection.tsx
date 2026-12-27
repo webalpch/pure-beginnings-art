@@ -63,7 +63,7 @@ const GuidesSection = () => {
           {/* Cards guides */}
           <div className="flex flex-col gap-5">
             {guides.map((guide, i) => (
-              <div key={i} className="bg-white/8 border border-white/12 rounded-2xl p-6 hover:bg-white/12 transition-colors">
+              <div key={i} className="bg-white/[0.08] border border-white/[0.12] rounded-2xl p-6 hover:bg-white/[0.12] transition-colors">
                 {/* Header guide */}
                 <div className="flex items-start justify-between mb-4">
                   <div>
@@ -79,10 +79,10 @@ const GuidesSection = () => {
 
                 {/* Stats */}
                 <div className="flex flex-wrap gap-3 mb-5">
-                  <span className="font-sans text-xs text-white/70 bg-white/8 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                  <span className="font-sans text-xs text-white/70 bg-white/[0.08] px-3 py-1.5 rounded-full flex items-center gap-1.5">
                     <Languages className="w-3 h-3" /> Français · Khmer · Anglais
                   </span>
-                  <span className="font-sans text-xs text-white/70 bg-white/8 px-3 py-1.5 rounded-full">
+                  <span className="font-sans text-xs text-white/70 bg-white/[0.08] px-3 py-1.5 rounded-full">
                     {guide.experience}
                   </span>
                   <span className="font-sans text-xs text-amber-300/80 bg-amber-300/10 px-3 py-1.5 rounded-full">
